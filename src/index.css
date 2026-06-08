@@ -1,0 +1,86 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --redcross: #c1121f;
+    --redcross-dark: #780000;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-mist-100 text-ink font-sans antialiased;
+    margin: 0;
+  }
+
+  ::selection {
+    @apply bg-redcross text-white;
+  }
+}
+
+@layer components {
+  .container-x {
+    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-redcross/40 focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60;
+  }
+
+  .btn-primary {
+    @apply btn bg-redcross text-white shadow-soft hover:bg-redcross-600 hover:shadow-cardhover active:scale-[0.98];
+  }
+
+  .btn-outline {
+    @apply btn border border-redcross/30 bg-white text-redcross hover:border-redcross hover:bg-redcross/5 active:scale-[0.98];
+  }
+
+  .btn-ghost {
+    @apply btn text-ink-soft hover:bg-mist-200;
+  }
+
+  .card {
+    @apply rounded-2xl border border-mist-300 bg-white shadow-card transition-all duration-300;
+  }
+
+  .badge {
+    @apply inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-semibold;
+  }
+
+  .input {
+    @apply w-full rounded-xl border border-mist-300 bg-white px-4 py-2.5 text-sm text-ink placeholder:text-ink-muted focus:border-redcross focus:outline-none focus:ring-2 focus:ring-redcross/20;
+  }
+
+  .section-eyebrow {
+    @apply text-xs font-bold uppercase tracking-[0.2em] text-redcross;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #f4f4f5;
+}
+::-webkit-scrollbar-thumb {
+  background: #d4d4d8;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #c1121f;
+}
+
+/* Hide horizontal scrollbar on carousels */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
